@@ -1,0 +1,165 @@
+/* ═══════════════════════════════════════════════════════
+   VISITOR BADGES — Google Docs–style presence indicators
+   ═══════════════════════════════════════════════════════ */
+
+.visitor-badges {
+  position: fixed;
+  top: 80px;
+  right: 30px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  animation: badgesSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes badgesSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Avatar Stack ─── */
+.visitor-avatars {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.visitor-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg, #0a0a0a);
+  margin-top: -8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  position: relative;
+  box-shadow: 0 2px 8px var(--shadow, rgba(0, 0, 0, 0.3));
+}
+
+.visitor-avatar:first-child {
+  margin-top: 0;
+}
+
+.visitor-avatar:hover {
+  transform: scale(1.25);
+  z-index: 100 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.visitor-avatar-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* ─── Overflow Badge ─── */
+.visitor-overflow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-alpha, rgba(108, 99, 255, 0.2));
+  border: 2px solid var(--bg, #0a0a0a);
+  margin-top: -8px;
+  color: var(--accent, #6c63ff);
+  font-size: 0.6rem;
+  font-weight: 700;
+  cursor: default;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.visitor-overflow:hover {
+  transform: scale(1.2);
+  background: rgba(108, 99, 255, 0.35);
+}
+
+/* ─── Count Label ─── */
+.visitor-count-label {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .visitor-badges {
+    display: none;
+  }
+}
+
+/* ─── Compact (Navbar) Version ─── */
+.visitor-badges-compact {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .visitor-badges-compact {
+    display: flex;
+    align-items: center;
+  }
+
+  .visitor-avatars-compact {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .visitor-avatar-compact {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg, #0a0a0a);
+    margin-left: -8px;
+    transition: all 0.3s ease;
+    cursor: default;
+    position: relative;
+    box-shadow: 0 2px 6px var(--shadow, rgba(0, 0, 0, 0.3));
+  }
+
+  .visitor-avatar-compact:first-child {
+    margin-left: 0;
+  }
+
+  .visitor-avatar-icon-compact {
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+
+  .visitor-overflow-compact {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-alpha, rgba(108, 99, 255, 0.2));
+    border: 2px solid var(--bg, #0a0a0a);
+    margin-left: -8px;
+    color: var(--accent, #6c63ff);
+    font-size: 0.55rem;
+    font-weight: 700;
+    cursor: default;
+    box-shadow: 0 2px 6px var(--shadow, rgba(0, 0, 0, 0.3));
+  }
+}

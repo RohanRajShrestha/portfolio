@@ -1,0 +1,85 @@
+.gitstats-section {
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+}
+
+.gitstats-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.gitstats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 20px;
+  background: var(--accent-alpha-light);
+  border: 1px solid var(--accent-alpha);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.gitstats-card:hover {
+  border-color: var(--accent-glow);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--accent-alpha-light);
+}
+
+.gitstats-card-icon {
+  font-size: 1.8rem;
+  color: var(--accent);
+}
+
+.gitstats-card-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.gitstats-card-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.github-calendar-wrapper {
+  margin-bottom: 40px;
+}
+
+.calendar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  color: var(--text-heading);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.calendar-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.github-streak {
+  display: flex;
+  justify-content: center;
+}
+
+.github-streak img {
+  max-width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .gitstats-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

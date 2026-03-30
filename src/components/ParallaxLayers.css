@@ -1,0 +1,65 @@
+/* ── Parallax layer base ── */
+
+.parallax-bg,
+.parallax-mid,
+.parallax-fg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── Background star field ── */
+
+.parallax-bg {
+  z-index: 0;
+}
+.parallax-bg__field {
+  position: relative;
+}
+.parallax-bg__star {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  animation: parallax-twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes parallax-twinkle {
+  0%   { opacity: var(--star-o, 0.25); transform: scale(1); }
+  100% { opacity: calc(var(--star-o, 0.25) * 0.4); transform: scale(0.7); }
+}
+
+/* ── Midground subtle dots ── */
+
+.parallax-mid {
+  z-index: 1;
+}
+.parallax-mid__field {
+  position: relative;
+}
+.parallax-mid__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Foreground dust particles ── */
+
+.parallax-fg {
+  z-index: 5;
+}
+.parallax-fg__field {
+  position: relative;
+}
+.parallax-fg__particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  animation: parallax-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes parallax-drift {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(12px, -8px); }
+  100% { transform: translate(-6px, 4px); }
+}

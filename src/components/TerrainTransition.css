@@ -1,0 +1,115 @@
+/* ═══════════════════════════════
+   Terrain Transition
+   ═══════════════════════════════ */
+
+/* ── Fullscreen fade overlay ── */
+
+.tt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: #0a0a12;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.tt-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  animation: tt-label-pop 0.3s ease-out;
+}
+
+.tt-label__icon {
+  font-size: 28px;
+}
+
+.tt-label__text {
+  opacity: 0.85;
+}
+
+@keyframes tt-label-pop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ── Env Picker HUD ── */
+
+.tt-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  gap: 6px;
+  z-index: 10005;
+  pointer-events: auto;
+}
+
+.tt-picker__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tt-picker__btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.tt-picker__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tt-picker__btn--active {
+  border-color: var(--tt-accent, #fff);
+  color: #fff;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tt-accent, #fff) 40%, transparent);
+}
+
+.tt-picker__swatch {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tt-ground, #444);
+  border: 1.5px solid var(--tt-accent, #888);
+  flex-shrink: 0;
+}
+
+.tt-picker__name {
+  white-space: nowrap;
+}
+
+/* ── Responsive: collapse labels on narrow ── */
+
+@media (max-width: 700px) {
+  .tt-picker__name {
+    display: none;
+  }
+
+  .tt-picker__btn {
+    padding: 8px;
+  }
+}

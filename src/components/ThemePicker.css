@@ -1,0 +1,145 @@
+/* ═══════════════════════════════════════════════════════
+   THEME PICKER — Navbar-inline dropdown
+   ═══════════════════════════════════════════════════════ */
+
+.theme-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.theme-picker-toggle {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+  background: var(--bg-card, rgba(255, 255, 255, 0.02));
+  color: var(--accent, #6c63ff);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-picker-toggle:hover {
+  background: var(--accent-alpha, rgba(108, 99, 255, 0.15));
+  border-color: var(--accent, #6c63ff);
+  transform: scale(1.08);
+}
+
+/* Invisible backdrop to close on outside click */
+.theme-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.theme-picker-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 2;
+  background: var(--bg, #0a0a0a);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 190px;
+  box-shadow: 0 10px 40px var(--shadow, rgba(0, 0, 0, 0.5));
+  animation: panelDrop 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(16px);
+}
+
+@keyframes panelDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dark/Light toggle */
+.mode-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+  background: var(--bg-card, rgba(255, 255, 255, 0.02));
+  color: var(--text, #e0e0e0);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.mode-toggle:hover {
+  background: var(--bg-card-hover, rgba(255, 255, 255, 0.06));
+  border-color: var(--accent, #6c63ff);
+  color: var(--accent, #6c63ff);
+}
+
+.theme-divider {
+  height: 1px;
+  background: var(--border, rgba(255, 255, 255, 0.06));
+  margin: 12px 0;
+}
+
+/* Color swatches */
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.theme-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.theme-swatch:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 12px var(--shadow, rgba(0, 0, 0, 0.3));
+}
+
+.theme-swatch.active {
+  border-color: var(--text-heading, #fff);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px var(--accent-glow, rgba(108, 99, 255, 0.4));
+}
+
+.swatch-check {
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .theme-picker-panel {
+    min-width: 170px;
+    right: -20px;
+    padding: 12px;
+  }
+
+  .theme-swatch {
+    width: 26px;
+    height: 26px;
+  }
+}

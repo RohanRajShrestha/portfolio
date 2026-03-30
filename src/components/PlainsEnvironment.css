@@ -1,0 +1,267 @@
+/* ═══════════════════════════════
+   Plains Environment
+   ═══════════════════════════════ */
+
+.pl-env {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── Prairie ground ── */
+
+.pl-ground {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 12px,
+      rgba(190, 170, 80, 0.04) 12px,
+      rgba(190, 170, 80, 0.04) 13px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 18px,
+      rgba(170, 160, 70, 0.03) 18px,
+      rgba(170, 160, 70, 0.03) 19px
+    );
+  pointer-events: none;
+}
+
+/* ── Dust haze ── */
+
+.pl-haze-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 90%,
+    rgba(220, 200, 140, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* ═══ Roads ═══ */
+
+.pl-roads {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ═══ Wheat Fields ═══ */
+
+.pl-fields-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pl-wheat-field {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.pl-wheat-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(
+      var(--pl-wave-angle, 80deg),
+      rgba(218, 185, 70, 0.5) 0px,
+      rgba(200, 170, 60, 0.35) 3px,
+      rgba(230, 200, 80, 0.5) 6px
+    );
+  animation: pl-sway var(--pl-sway-dur, 3s) ease-in-out infinite alternate;
+}
+
+@keyframes pl-sway {
+  0%   { transform: skewX(0deg) translateX(0); }
+  100% { transform: skewX(var(--pl-sway-deg, 3deg)) translateX(var(--pl-sway-px, 2px)); }
+}
+
+/* ═══ Landmarks ═══ */
+
+.pl-landmarks-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.pl-landmark {
+  position: absolute;
+}
+
+/* ── Windmill ── */
+
+.pl-windmill {
+  width: 20px;
+  height: 60px;
+}
+
+.pl-windmill__tower {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  height: 50px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #d4c8a0 0%, #b0a070 100%);
+  border-radius: 2px 2px 4px 4px;
+}
+
+.pl-windmill__hub {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  background: #8b7e5a;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.pl-windmill__blades {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: center center;
+  animation: pl-windmill-spin var(--pl-spin-dur, 4s) linear infinite;
+}
+
+.pl-windmill__blade {
+  position: absolute;
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(180deg, #efe8d0 0%, #d0c8a0 100%);
+  border-radius: 2px;
+  transform-origin: top center;
+}
+
+.pl-windmill__blade:nth-child(1) { transform: rotate(0deg) translateY(0); }
+.pl-windmill__blade:nth-child(2) { transform: rotate(90deg) translateY(0); }
+.pl-windmill__blade:nth-child(3) { transform: rotate(180deg) translateY(0); }
+.pl-windmill__blade:nth-child(4) { transform: rotate(270deg) translateY(0); }
+
+@keyframes pl-windmill-spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* ── Silo ── */
+
+.pl-silo {
+  width: 22px;
+  height: 45px;
+}
+
+.pl-silo__body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  height: 35px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #c5b59a 0%, #a89878 40%, #c0b090 100%);
+  border-radius: 4px 4px 2px 2px;
+}
+
+.pl-silo__roof {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  width: 22px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #8a7a5a 0%, #a09070 100%);
+  border-radius: 50% 50% 0 0;
+}
+
+/* ── Hay bale ── */
+
+.pl-hay-bale {
+  width: 28px;
+  height: 18px;
+  background: linear-gradient(180deg, #d4b854 0%, #c0a040 50%, #a88a30 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pl-hay-bale::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(160, 130, 50, 0.4);
+  border-radius: 50%;
+}
+
+/* ── Signpost ── */
+
+.pl-signpost {
+  width: 6px;
+  height: 30px;
+}
+
+.pl-signpost__pole {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  height: 28px;
+  transform: translateX(-50%);
+  background: #8b7b5b;
+  border-radius: 1px;
+}
+
+.pl-signpost__sign {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 18px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: #e8dcc0;
+  border: 1px solid #b0a080;
+  border-radius: 2px;
+}
+
+/* ── Fence row ── */
+
+.pl-fence-row {
+  display: flex;
+  gap: 12px;
+  height: 12px;
+  align-items: flex-end;
+}
+
+.pl-fence-post {
+  width: 3px;
+  height: 12px;
+  background: #9a8a6a;
+  border-radius: 1px 1px 0 0;
+}
+
+.pl-fence-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #b0a080;
+  border-radius: 1px;
+}
+
+.pl-fence-rail--top { top: 2px; }
+.pl-fence-rail--mid { top: 6px; }

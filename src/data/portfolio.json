@@ -1,0 +1,105 @@
+{
+  "personalInfo": {
+    "name": "Rohan Raj Shrestha",
+    "roles": ["Data Engineer", "Software Engineer", "Tech Lead and aspiring Architect"],
+    "tagline": "I build things for the web and love turning ideas into reality.",
+    "email": "shrestharohan272@gmail.com",
+    "github": "RohanRajShrestha",
+    "linkedin": "rohan-raj-shrestha",
+    "twitter": "johndoe",
+    "resumeUrl": "#"
+  },
+
+  "about": {
+    "description": [
+          "I bring over 4 years of experience working extensively with data, with a strong focus on SQL and data-driven systems. Much of my work has been centered around handling complex datasets, writing optimized queries, and building reliable data pipelines and reports.
+
+    A significant part of my experience comes from working with US healthcare data, where accuracy, compliance, and scalability are critical. I’ve worked on analyzing large datasets, designing efficient database structures, and developing reporting solutions that support decision-making and operational workflows.
+
+    My work often involves transforming raw data into meaningful insights—whether through aggregation, performance optimization, or building structured data models. I am comfortable dealing with complex joins, stored procedures, and data validation, ensuring both performance and data integrity.
+
+    Overall, I focus on building clean, efficient, and scalable data solutions that turn complexity into clarity."
+    ],
+    "stats": [
+      { "label": "Years Experience", "value": "4+" },
+      { "label": "Projects Completed", "value": "20+" },
+      { "label": "Technologies", "value": "15+" }
+    ]
+  },
+
+  "skills": [
+    { "name": "React", "icon": "FaReact", "color": "#61dafb" },
+    { "name": "JavaScript", "icon": "SiJavascript", "color": "#f7df1e" },
+    { "name": "TypeScript", "icon": "SiTypescript", "color": "#3178c6" },
+    { "name": "Node.js", "icon": "FaNodeJs", "color": "#68a063" },
+    { "name": "Express", "icon": "SiExpress", "color": "#ffffff" },
+    { "name": "Python", "icon": "FaPython", "color": "#3776ab" },
+    { "name": "MongoDB", "icon": "SiMongodb", "color": "#47a248" },
+    { "name": "PostgreSQL", "icon": "SiPostgresql", "color": "#336791" },
+    { "name": "Tailwind CSS", "icon": "SiTailwindcss", "color": "#06b6d4" },
+    { "name": "Git", "icon": "FaGitAlt", "color": "#f05032" },
+    { "name": "Docker", "icon": "FaDocker", "color": "#2496ed" },
+    { "name": "PHP", "icon": "SiPhp", "color": "#777bb4" },
+    { "name": "Laravel", "icon": "SiLaravel", "color": "#ff2d20" },
+    { "name": "SQL", "icon": "TbSql", "color": "#e38c00" },
+    { "name": "PySpark", "icon": "SiApachespark", "color": "#e25a1c" }
+  ],
+
+  "projects": [
+    {
+      "title": "E-Commerce Platform",
+      "description": "A full-featured e-commerce platform with user authentication, product management, cart functionality, and payment integration using Stripe.",
+      "tags": ["React", "Node.js", "MongoDB", "Stripe"],
+      "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+      "github": "https://github.com",
+      "live": "https://example.com"
+    },
+    {
+      "title": "Task Management App",
+      "description": "A collaborative task management application with real-time updates, drag-and-drop functionality, and team workspace features.",
+      "tags": ["React", "TypeScript", "Socket.io", "PostgreSQL"],
+      "image": "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
+      "github": "https://github.com",
+      "live": "https://example.com"
+    },
+    {
+      "title": "AI Chat Application",
+      "description": "An intelligent chatbot application powered by OpenAI API with conversation history, multiple personas, and a sleek interface.",
+      "tags": ["Next.js", "OpenAI", "Tailwind", "Prisma"],
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
+      "github": "https://github.com",
+      "live": "https://example.com"
+    },
+    {
+      "title": "Weather Dashboard",
+      "description": "A beautiful weather dashboard with 7-day forecasts, interactive maps, air quality data, and location-based services.",
+      "tags": ["React", "OpenWeather API", "Chart.js", "Mapbox"],
+      "image": "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=600&h=400&fit=crop",
+      "github": "https://github.com",
+      "live": "https://example.com"
+    },
+    {
+      "title": "Portfolio Generator",
+      "description": "A drag-and-drop portfolio builder that lets developers create stunning portfolios without writing any code.",
+      "tags": ["React", "DnD Kit", "Firebase", "Framer Motion"],
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+      "github": "https://github.com",
+      "live": "https://example.com"
+    },
+    {
+      "title": "Dev Blog Platform",
+      "description": "A markdown-based blogging platform with syntax highlighting, SEO optimization, RSS feeds, and a built-in analytics dashboard.",
+      "tags": ["Next.js", "MDX", "Tailwind", "Vercel"],
+      "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop",
+      "github": "https://github.com",
+      "live": "https://example.com"
+    }
+  ],
+
+  "contact": {
+    "heading": "Let's talk about everything!",
+    "text": "Feel free to reach out if you want to collaborate, have a question, or just want to connect. I'm always open to discussing new projects and creative ideas.",
+    "location": "Kathmandu, Nepa",
+    "phone": "98187-----"
+  }
+}

@@ -1,0 +1,611 @@
+/* ═══════════════════════════════
+   Valley Environment
+   ═══════════════════════════════ */
+
+.vl-env {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── Grass ground ── */
+
+.vl-ground {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 5px,
+      rgba(100, 180, 60, 0.04) 5px,
+      rgba(100, 180, 60, 0.04) 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 7px,
+      rgba(80, 160, 50, 0.03) 7px,
+      rgba(80, 160, 50, 0.03) 8px
+    );
+  pointer-events: none;
+}
+
+/* ── Sunset ambient ── */
+
+.vl-ambient-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 80% 10%,
+    rgba(255, 170, 50, 0.06) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* ═══ Rivers SVG ═══ */
+
+.vl-rivers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ═══ Bridges ═══ */
+
+.vl-bridges-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vl-bridge {
+  position: absolute;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.vl-bridge__planks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 2px;
+  padding: 0 3px;
+  align-items: stretch;
+}
+
+.vl-bridge__plank {
+  flex: 1;
+  background: linear-gradient(180deg, #c9a36a 0%, #a0794a 100%);
+  border-radius: 1px;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.vl-bridge__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #8b6b3a;
+  border-radius: 1px;
+}
+
+.vl-bridge__rail--top { top: 0; }
+.vl-bridge__rail--bot { bottom: 0; }
+
+.vl-bridge__post {
+  position: absolute;
+  width: 4px;
+  height: 8px;
+  background: #6b4c2a;
+  border-radius: 1px;
+}
+
+.vl-bridge__post--tl { top: -4px;    left: 3px; }
+.vl-bridge__post--tr { top: -4px;    right: 3px; }
+.vl-bridge__post--bl { bottom: -4px; left: 3px; }
+.vl-bridge__post--br { bottom: -4px; right: 3px; }
+
+/* ═══ Houses ═══ */
+
+.vl-houses-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.vl-house {
+  position: absolute;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.vl-house:hover {
+  transform: scale(1.04);
+  filter: brightness(1.08);
+}
+
+.vl-house--active {
+  z-index: 10;
+  transform: scale(1.06);
+  filter: brightness(1.12) drop-shadow(0 0 12px rgba(255, 200, 100, 0.3));
+}
+
+/* Garden */
+.vl-house__garden {
+  position: absolute;
+  inset: -12px;
+  border: 2px dashed rgba(139, 90, 43, 0.35);
+  border-radius: 6px;
+  background: rgba(100, 180, 60, 0.08);
+  pointer-events: none;
+}
+
+/* Walls */
+.vl-house__walls {
+  position: absolute;
+  inset: 0;
+  background: var(--vh-wall, #deb887);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+
+/* Windows */
+.vl-house__win-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.vl-house__win {
+  width: 16px;
+  height: 14px;
+  background: #87ceeb;
+  border: 1.5px solid rgba(100, 70, 40, 0.5);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vl-house__win-pane {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: rgba(100, 70, 40, 0.3);
+}
+
+.vl-house__win::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(100, 70, 40, 0.3);
+}
+
+/* Door */
+.vl-house__door {
+  width: 14px;
+  height: 18px;
+  background: linear-gradient(180deg, #6b4423 0%, #4e3218 100%);
+  border-radius: 2px 2px 0 0;
+  position: relative;
+  margin-top: auto;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.vl-house__doorknob {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  background: #c9a36a;
+  border-radius: 50%;
+}
+
+/* Roof */
+.vl-house__roof {
+  position: absolute;
+  top: -14px;
+  left: -6px;
+  right: -6px;
+  height: 18px;
+  background: var(--vh-roof, #c0392b);
+  clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+  filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Chimney */
+.vl-house__chimney {
+  position: absolute;
+  top: -26px;
+  right: 14px;
+  width: 10px;
+  height: 16px;
+  background: linear-gradient(180deg, #8b6b3a 0%, #6b4c2a 100%);
+  border-radius: 2px 2px 0 0;
+}
+
+.vl-house__smoke {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: rgba(200, 200, 200, 0.4);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: vl-smoke-rise 2.5s ease-out infinite;
+}
+
+@keyframes vl-smoke-rise {
+  0%   { opacity: 0.5; transform: translateX(-50%) translateY(0) scale(1); }
+  50%  { opacity: 0.25; transform: translateX(-50%) translateY(-12px) scale(1.3); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-28px) scale(1.8); }
+}
+
+/* Label */
+.vl-house__label {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.vl-house__label-text {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Shadow */
+.vl-house__shadow {
+  position: absolute;
+  bottom: -8px;
+  left: 6px;
+  right: -4px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* Expanded panel */
+.vl-house__panel {
+  position: absolute;
+  bottom: -58px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: vl-panel-pop 0.2s ease-out;
+  z-index: 20;
+}
+
+.vl-house__panel-arrow {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vl-house__panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.vl-house__panel-hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes vl-panel-pop {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.9); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* ═══ Flora ═══ */
+
+.vl-flora-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vl-flora {
+  position: absolute;
+  transform-origin: center bottom;
+}
+
+/* Tree Oak */
+.vl-flora--tree-oak {
+  width: 28px;
+  height: 36px;
+}
+
+.vl-flora--tree-oak::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  height: 14px;
+  background: #6b4423;
+  transform: translateX(-50%);
+  border-radius: 1px;
+}
+
+.vl-flora--tree-oak::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle at 40% 40%, #5cb85c, #3d8b3d 60%, #2d6b2d 100%);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: vl-sway 4s ease-in-out infinite alternate;
+}
+
+/* Tree Pine */
+.vl-flora--tree-pine {
+  width: 20px;
+  height: 38px;
+}
+
+.vl-flora--tree-pine::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 12px;
+  background: #5d4037;
+  transform: translateX(-50%);
+  border-radius: 1px;
+}
+
+.vl-flora--tree-pine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 28px solid #2e7d32;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+  animation: vl-sway 5s ease-in-out infinite alternate;
+}
+
+/* Bush */
+.vl-flora--bush {
+  width: 18px;
+  height: 14px;
+  background: radial-gradient(circle, #66bb6a 30%, #388e3c 75%);
+  border-radius: 50%;
+  animation: vl-sway 3s ease-in-out infinite alternate;
+}
+
+/* Flower patch */
+.vl-flora--flower-patch {
+  width: 16px;
+  height: 10px;
+  background: radial-gradient(circle at 25% 50%, #ff8a65 20%, transparent 22%),
+              radial-gradient(circle at 75% 30%, #fff176 20%, transparent 22%),
+              radial-gradient(circle at 50% 70%, #ef5350 20%, transparent 22%),
+              radial-gradient(circle at 40% 40%, #66bb6a 40%, #43a047 100%);
+  border-radius: 40%;
+  animation: vl-sway 3.5s ease-in-out infinite alternate;
+}
+
+/* Tall grass */
+.vl-flora--tall-grass {
+  width: 12px;
+  height: 20px;
+  background:
+    linear-gradient(170deg, transparent 45%, #7cb342 46%, #7cb342 48%, transparent 49%),
+    linear-gradient(190deg, transparent 40%, #689f38 41%, #689f38 43%, transparent 44%),
+    linear-gradient(175deg, transparent 30%, #8bc34a 31%, #8bc34a 33%, transparent 34%);
+  transform-origin: center bottom;
+  animation: vl-grass-sway 2.5s ease-in-out infinite alternate;
+}
+
+/* Log */
+.vl-flora--log {
+  width: 24px;
+  height: 8px;
+  background: linear-gradient(90deg, #6b4423 0%, #8b6b3a 50%, #6b4423 100%);
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.vl-flora--log::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #5d4037 40%, #4e342e 100%);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+@keyframes vl-sway {
+  0%   { transform: translate(-50%, 0) rotate(calc(var(--vl-sway, 0deg) - 1.5deg)); }
+  100% { transform: translate(-50%, 0) rotate(calc(var(--vl-sway, 0deg) + 1.5deg)); }
+}
+
+@keyframes vl-grass-sway {
+  0%   { transform: translate(-50%, -50%) skewX(-3deg); }
+  100% { transform: translate(-50%, -50%) skewX(3deg); }
+}
+
+/* ═══ Animals ═══ */
+
+.vl-animals-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.vl-animal {
+  position: absolute;
+}
+
+/* Bird */
+.vl-animal--bird {
+  width: 14px;
+  height: 8px;
+}
+
+.vl-animal--bird::before,
+.vl-animal--bird::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 3px;
+  background: #37474f;
+  border-radius: 50%;
+  transform-origin: center right;
+}
+
+.vl-animal--bird::before {
+  left: 0;
+  transform: translateY(-50%) rotate(calc(var(--vl-wing, 0.5) * -25deg));
+}
+
+.vl-animal--bird::after {
+  right: 0;
+  transform-origin: center left;
+  transform: translateY(-50%) rotate(calc(var(--vl-wing, 0.5) * 25deg));
+}
+
+/* Butterfly */
+.vl-animal--butterfly {
+  width: 10px;
+  height: 8px;
+}
+
+.vl-animal--butterfly::before,
+.vl-animal--butterfly::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 6px;
+  background: #e91e63;
+  border-radius: 50% 50% 50% 0;
+  transform-origin: bottom right;
+  opacity: 0.8;
+}
+
+.vl-animal--butterfly::before {
+  left: 0;
+  transform: translateY(-70%) rotate(calc(var(--vl-wing, 0.5) * -40deg));
+}
+
+.vl-animal--butterfly::after {
+  right: 0;
+  transform-origin: bottom left;
+  border-radius: 50% 50% 0 50%;
+  transform: translateY(-70%) rotate(calc(var(--vl-wing, 0.5) * 40deg));
+  background: #f48fb1;
+}
+
+/* Rabbit */
+.vl-animal--rabbit {
+  width: 10px;
+  height: 8px;
+  background: #bcaaa4;
+  border-radius: 50%;
+  transform: translate(-50%, calc(-50% + var(--vl-hop, 0px)));
+}
+
+.vl-animal--rabbit::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 2px;
+  width: 3px;
+  height: 6px;
+  background: #bcaaa4;
+  border-radius: 40%;
+  transform: rotate(-10deg);
+}
+
+.vl-animal--rabbit::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 2px;
+  width: 3px;
+  height: 6px;
+  background: #bcaaa4;
+  border-radius: 40%;
+  transform: rotate(10deg);
+}
+
+/* ═══ Wind ═══ */
+
+.vl-wind-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.vl-wind {
+  position: absolute;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 40%, transparent 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}

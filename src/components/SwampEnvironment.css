@@ -1,0 +1,473 @@
+/* ═══════════════════════════════
+   Swamp Environment
+   ═══════════════════════════════ */
+
+.sw-env {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── Swamp ground ── */
+
+.sw-ground {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      100deg,
+      transparent,
+      transparent 6px,
+      rgba(30, 50, 30, 0.06) 6px,
+      rgba(30, 50, 30, 0.06) 7px
+    ),
+    repeating-linear-gradient(
+      20deg,
+      transparent,
+      transparent 10px,
+      rgba(20, 40, 20, 0.05) 10px,
+      rgba(20, 40, 20, 0.05) 11px
+    ),
+    repeating-linear-gradient(
+      160deg,
+      transparent,
+      transparent 15px,
+      rgba(40, 60, 35, 0.03) 15px,
+      rgba(40, 60, 35, 0.03) 16px
+    );
+  pointer-events: none;
+}
+
+/* ── Global fog ── */
+
+.sw-fog-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 30% 40%,
+      rgba(80, 100, 70, 0.10) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 70% 60%,
+      rgba(60, 90, 60, 0.08) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(40, 60, 40, 0.05) 0%,
+      transparent 70%
+    );
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ── Vignette ── */
+
+.sw-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 40%,
+    rgba(10, 20, 10, 0.12) 100%
+  );
+  pointer-events: none;
+  z-index: 7;
+}
+
+/* ═══ Mud Patches ═══ */
+
+.sw-mud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sw-mud-patch {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.sw-mud-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 40% 40%,
+      rgba(60, 45, 25, 0.7) 0%,
+      rgba(50, 38, 20, 0.55) 40%,
+      rgba(40, 30, 15, 0.3) 70%,
+      transparent 100%
+    );
+}
+
+.sw-mud-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(80, 60, 30, 0.5);
+  animation: sw-bubble 2.5s ease-in-out infinite;
+}
+
+@keyframes sw-bubble {
+  0%, 100% { transform: scale(0.5); opacity: 0; }
+  50%      { transform: scale(1); opacity: 1; }
+}
+
+/* ═══ Ponds ═══ */
+
+.sw-ponds-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sw-pond {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.sw-pond__water {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 35% 35%,
+      rgba(40, 80, 50, 0.5) 0%,
+      rgba(25, 55, 35, 0.6) 50%,
+      rgba(15, 40, 25, 0.4) 80%,
+      transparent 100%
+    );
+}
+
+.sw-pond__ripple {
+  position: absolute;
+  inset: 10%;
+  border: 1px solid rgba(100, 160, 100, 0.15);
+  border-radius: 50%;
+  animation: sw-ripple var(--sw-ripple-dur, 3s) ease-out infinite;
+  animation-delay: var(--sw-ripple-delay, 0s);
+}
+
+@keyframes sw-ripple {
+  0%   { transform: scale(0.3); opacity: 0.8; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+.sw-pond__shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    transparent 30%,
+    rgba(120, 180, 120, 0.08) 50%,
+    transparent 70%
+  );
+  animation: sw-shimmer 4s ease-in-out infinite alternate;
+}
+
+@keyframes sw-shimmer {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(8deg) translateX(3px); }
+}
+
+/* ═══ Boardwalks ═══ */
+
+.sw-boardwalks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ═══ Props ═══ */
+
+.sw-props-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sw-prop {
+  position: absolute;
+}
+
+/* ── Dead tree ── */
+
+.sw-dead-tree {
+  width: 16px;
+  height: 40px;
+}
+
+.sw-dead-tree__trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 30px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #5a4a3a 0%, #3a2a1a 100%);
+  border-radius: 1px;
+}
+
+.sw-dead-tree__branch-l {
+  position: absolute;
+  bottom: 22px;
+  left: 1px;
+  width: 10px;
+  height: 2px;
+  background: #4a3a2a;
+  transform: rotate(-30deg);
+  transform-origin: right center;
+  border-radius: 1px;
+}
+
+.sw-dead-tree__branch-r {
+  position: absolute;
+  bottom: 28px;
+  right: 1px;
+  width: 8px;
+  height: 2px;
+  background: #4a3a2a;
+  transform: rotate(25deg);
+  transform-origin: left center;
+  border-radius: 1px;
+}
+
+/* ── Stump ── */
+
+.sw-stump {
+  width: 14px;
+  height: 10px;
+  background: linear-gradient(180deg, #6a5a40 0%, #4a3a28 100%);
+  border-radius: 3px 3px 1px 1px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.sw-stump::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  right: 2px;
+  height: 3px;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      rgba(90, 70, 50, 0.5) 0px,
+      rgba(70, 55, 35, 0.3) 2px,
+      rgba(90, 70, 50, 0.5) 4px
+    );
+  border-radius: 2px;
+}
+
+/* ── Cattail ── */
+
+.sw-cattail {
+  width: 6px;
+  height: 28px;
+}
+
+.sw-cattail__stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #5a8040 0%, #3a5a28 100%);
+  border-radius: 1px;
+}
+
+.sw-cattail__head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #6a4a30 0%, #4a3018 100%);
+  border-radius: 2px;
+}
+
+.sw-cattail__leaf {
+  position: absolute;
+  bottom: 4px;
+  width: 12px;
+  height: 2px;
+  background: #4a7030;
+  border-radius: 1px;
+}
+
+.sw-cattail__leaf--l {
+  left: -4px;
+  transform: rotate(-20deg);
+}
+
+.sw-cattail__leaf--r {
+  right: -4px;
+  transform: rotate(15deg);
+}
+
+/* ── Mushroom ── */
+
+.sw-mushroom {
+  width: 12px;
+  height: 14px;
+}
+
+.sw-mushroom__stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 7px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #e0d8c0 0%, #c0b8a0 100%);
+  border-radius: 1px;
+}
+
+.sw-mushroom__cap {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 12px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #c04030 0%,
+    #a02820 70%,
+    #801810 100%
+  );
+  border-radius: 50% 50% 10% 10%;
+}
+
+.sw-mushroom__cap::before,
+.sw-mushroom__cap::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255,255,200,0.6);
+  border-radius: 50%;
+}
+
+.sw-mushroom__cap::before { top: 2px; left: 3px; }
+.sw-mushroom__cap::after  { top: 3px; right: 2px; width: 1.5px; height: 1.5px; }
+
+/* ── Moss rock ── */
+
+.sw-moss-rock {
+  width: 18px;
+  height: 14px;
+  background: linear-gradient(135deg, #6a6a60 0%, #505048 60%, #3a3a30 100%);
+  border-radius: 40% 50% 45% 55%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  position: relative;
+}
+
+.sw-moss-rock::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 30%;
+  height: 50%;
+  background: radial-gradient(ellipse, rgba(60,110,40,0.5) 0%, transparent 100%);
+  border-radius: 50%;
+}
+
+/* ── Hanging vine ── */
+
+.sw-vine {
+  width: 4px;
+  height: 22px;
+}
+
+.sw-vine__strand {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #4a7a30 0%, #3a6020 100%);
+  border-radius: 1px;
+  animation: sw-vine-sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sw-vine-sway {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(4deg); }
+}
+
+.sw-vine__leaf {
+  position: absolute;
+  width: 5px;
+  height: 3px;
+  background: #3a6a28;
+  border-radius: 50%;
+}
+
+/* ── Lily pad ── */
+
+.sw-lily-pad {
+  width: 14px;
+  height: 12px;
+  background: radial-gradient(
+    ellipse at 45% 45%,
+    #4a9a40 0%,
+    #3a7a30 60%,
+    #2a5a20 100%
+  );
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+/* V-notch via clip */
+.sw-lily-pad::before {
+  content: '';
+  position: absolute;
+  top: 40%;
+  right: -1px;
+  width: 5px;
+  height: 3px;
+  background: inherit;
+  background: rgba(25, 55, 35, 0.5);
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* ═══ Fog Wisps ═══ */
+
+.sw-fog-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sw-fog-wisp {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(80, 100, 70, var(--sw-fog-opacity, 0.1)) 0%,
+    rgba(60, 80, 55, calc(var(--sw-fog-opacity, 0.1) * 0.5)) 60%,
+    transparent 100%
+  );
+}

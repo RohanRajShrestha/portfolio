@@ -1,0 +1,354 @@
+/* ═══════════════════════════════
+   Mountain Environment
+   ═══════════════════════════════ */
+
+.mt-env {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── Rocky ground ── */
+
+.mt-ground {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      120deg,
+      transparent,
+      transparent 8px,
+      rgba(80, 100, 80, 0.05) 8px,
+      rgba(80, 100, 80, 0.05) 9px
+    ),
+    repeating-linear-gradient(
+      60deg,
+      transparent,
+      transparent 12px,
+      rgba(60, 80, 60, 0.04) 12px,
+      rgba(60, 80, 60, 0.04) 13px
+    );
+  pointer-events: none;
+}
+
+/* ── Atmospheric haze ── */
+
+.mt-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(180, 200, 220, 0.10) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 20% 70%,
+      rgba(160, 190, 200, 0.06) 0%,
+      transparent 40%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(200, 220, 240, 0.04) 0%,
+      transparent 30%
+    );
+  pointer-events: none;
+}
+
+/* ═══ Peaks ═══ */
+
+.mt-peaks-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mt-peak {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mt-peak__snow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ═══ Roads ═══ */
+
+.mt-roads {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mt-guard-post {
+  fill: #9a8a6a;
+  stroke: #6a5a3a;
+  stroke-width: 1;
+}
+
+/* ═══ Props ═══ */
+
+.mt-props-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mt-prop {
+  position: absolute;
+}
+
+/* ── Pine tree ── */
+
+.mt-pine {
+  width: 14px;
+  height: 34px;
+}
+
+.mt-pine__trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: #5a3a20;
+  border-radius: 1px;
+}
+
+.mt-pine__crown-1 {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 16px solid #1a5a28;
+}
+
+.mt-pine__crown-2 {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 14px solid #1f6830;
+}
+
+.mt-pine__crown-3 {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 10px solid #258a38;
+}
+
+/* ── Pine cluster ── */
+
+.mt-pine-cluster {
+  position: relative;
+  width: 36px;
+  height: 38px;
+}
+
+/* ── Boulder ── */
+
+.mt-boulder {
+  width: 20px;
+  height: 16px;
+  background: linear-gradient(145deg, #8a8a80 0%, #6a6a60 50%, #505048 100%);
+  border-radius: 40% 50% 45% 55%;
+  box-shadow:
+    inset 2px -2px 4px rgba(0,0,0,0.2),
+    0 2px 4px rgba(0,0,0,0.3);
+}
+
+.mt-boulder::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 6px;
+  height: 4px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+}
+
+/* ── Cliff face ── */
+
+.mt-cliff {
+  width: 50px;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    #7a7a70 0%,
+    #5a5a50 40%,
+    #4a4a40 70%,
+    #3a3a30 100%
+  );
+  border-radius: 6px 8px 2px 2px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.mt-cliff::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+}
+
+.mt-cliff::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    95deg,
+    transparent,
+    transparent 8px,
+    rgba(0,0,0,0.06) 8px,
+    rgba(0,0,0,0.06) 9px
+  );
+}
+
+/* ── Mountain cabin ── */
+
+.mt-cabin {
+  width: 32px;
+  height: 28px;
+  position: relative;
+}
+
+.mt-cabin__body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  height: 16px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #8a6a40 0%, #6a4a28 100%);
+  border-radius: 2px;
+}
+
+.mt-cabin__roof {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-bottom: 12px solid #5a3a20;
+}
+
+.mt-cabin__chimney {
+  position: absolute;
+  bottom: 22px;
+  right: 6px;
+  width: 5px;
+  height: 8px;
+  background: #6a5a4a;
+  border-radius: 1px 1px 0 0;
+}
+
+.mt-cabin__window {
+  position: absolute;
+  bottom: 4px;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 220, 120, 0.6);
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 1px;
+}
+
+.mt-cabin__window--l { left: 4px; }
+.mt-cabin__window--r { right: 4px; }
+
+.mt-cabin__door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: #4a3018;
+  border-radius: 2px 2px 0 0;
+}
+
+/* ── Summit flag ── */
+
+.mt-flag {
+  width: 6px;
+  height: 30px;
+}
+
+.mt-flag__pole {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 28px;
+  transform: translateX(-50%);
+  background: #888;
+  border-radius: 1px;
+}
+
+.mt-flag__banner {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 12px;
+  height: 8px;
+  background: #e64040;
+  clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%);
+  animation: mt-flag-wave 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes mt-flag-wave {
+  0%   { transform: skewY(0deg); }
+  100% { transform: skewY(-4deg); }
+}
+
+/* ═══ Clouds ═══ */
+
+.mt-clouds-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mt-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 40% 45%,
+    rgba(255, 255, 255, var(--mt-cloud-opacity, 0.2)) 0%,
+    rgba(230, 240, 250, calc(var(--mt-cloud-opacity, 0.2) * 0.5)) 60%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  pointer-events: none;
+}

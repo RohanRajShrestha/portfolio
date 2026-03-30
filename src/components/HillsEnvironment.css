@@ -1,0 +1,224 @@
+/* ═══════════════════════════════
+   Hills Environment
+   ═══════════════════════════════ */
+
+.hl-env {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ── Green grass ground ── */
+
+.hl-ground {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 10px,
+      rgba(60, 140, 50, 0.04) 10px,
+      rgba(60, 140, 50, 0.04) 11px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 14px,
+      rgba(50, 120, 40, 0.03) 14px,
+      rgba(50, 120, 40, 0.03) 15px
+    );
+  pointer-events: none;
+}
+
+/* ── Misty overlay ── */
+
+.hl-mist-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 30% 20%,
+      rgba(200, 220, 200, 0.08) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 70% 75%,
+      rgba(180, 210, 190, 0.06) 0%,
+      transparent 40%
+    );
+  pointer-events: none;
+}
+
+/* ═══ Mounds ═══ */
+
+.hl-mounds-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hl-mound {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ═══ Roads ═══ */
+
+.hl-roads {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hl-guard-post {
+  fill: #8b7b5b;
+}
+
+/* ═══ Props ═══ */
+
+.hl-props-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hl-prop {
+  position: absolute;
+}
+
+/* ── Pine tree ── */
+
+.hl-pine {
+  width: 16px;
+  height: 36px;
+}
+
+.hl-pine__trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: #6b4a2a;
+  border-radius: 1px;
+}
+
+.hl-pine__crown {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 26px solid #2a7a35;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+}
+
+.hl-pine__crown::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 20px solid #35903f;
+}
+
+/* ── Oak tree ── */
+
+.hl-oak {
+  width: 22px;
+  height: 30px;
+}
+
+.hl-oak__trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: #7a5a30;
+  border-radius: 2px;
+}
+
+.hl-oak__crown {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 20px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, #3a9a3a 30%, #2a7a2a 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* ── Rocks ── */
+
+.hl-rock-sm {
+  width: 12px;
+  height: 10px;
+  background: linear-gradient(135deg, #a0a0a0 0%, #808080 60%, #6a6a6a 100%);
+  border-radius: 40% 50% 45% 55%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.hl-rock-lg {
+  width: 22px;
+  height: 16px;
+  background: linear-gradient(135deg, #989898 0%, #787878 50%, #606060 100%);
+  border-radius: 45% 40% 50% 42%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* ── Bush ── */
+
+.hl-bush {
+  width: 16px;
+  height: 12px;
+  background: radial-gradient(ellipse, #4a8a40 40%, #3a6a30 100%);
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* ── Wildflower ── */
+
+.hl-wildflower {
+  width: 8px;
+  height: 14px;
+}
+
+.hl-wildflower__stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: #5a9a40;
+  border-radius: 1px;
+}
+
+.hl-wildflower__bloom {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  box-shadow: 0 0 3px rgba(0,0,0,0.1);
+}

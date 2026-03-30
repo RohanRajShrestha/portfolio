@@ -1,0 +1,274 @@
+/* ═══════════════════════════════
+   Terrain — rendered surface
+   ═══════════════════════════════ */
+
+.tr {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* ── Tile grid ── */
+
+.tr-grid {
+  display: grid;
+  position: absolute;
+  inset: 0;
+}
+
+.tr-cell {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ── Roads SVG ── */
+
+.tr-roads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Elevation patches ── */
+
+.tr-elevation {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tr-elev-patch {
+  position: absolute;
+  background: radial-gradient(
+    ellipse at 40% 35%,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 70%
+  );
+  border-radius: 30%;
+}
+
+/* ── Obstacles ── */
+
+.tr-obstacles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tr-obs {
+  position: absolute;
+  border-radius: 4px;
+}
+
+.tr-obs--solid {
+  pointer-events: auto;
+}
+
+/* ── Obstacle kinds ── */
+
+.tr-obs--building {
+  background: linear-gradient(135deg, #3a3a5e 0%, #2a2a44 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Window lights on buildings */
+.tr-obs--building::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 8px,
+      rgba(255, 235, 59, 0.15) 8px,
+      rgba(255, 235, 59, 0.15) 10px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 235, 59, 0.15) 10px,
+      rgba(255, 235, 59, 0.15) 12px
+    );
+  border-radius: 2px;
+}
+
+.tr-obs--rock {
+  background: radial-gradient(ellipse at 35% 30%, #7a7a7a, #4a4a4a 60%, #333 100%);
+  border-radius: 40%;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.tr-obs--tree {
+  background: radial-gradient(circle at 45% 40%, #4caf50, #2e7d32 55%, #1b5e20 100%);
+  border-radius: 50%;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.tr-obs--tree::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 6px;
+  height: 8px;
+  background: #5d4037;
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+.tr-obs--bush {
+  background: radial-gradient(circle, #66bb6a, #388e3c 70%);
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.tr-obs--hydrant {
+  background: #e53935;
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.tr-obs--hydrant::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 60%;
+  height: 4px;
+  background: #c62828;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.tr-obs--pond {
+  background: radial-gradient(ellipse at 40% 40%, rgba(66, 165, 245, 0.45), rgba(21, 101, 192, 0.3) 70%);
+  border-radius: 45%;
+  border: 1px solid rgba(66, 165, 245, 0.2);
+  animation: tr-pond-shimmer 4s ease-in-out infinite alternate;
+}
+
+@keyframes tr-pond-shimmer {
+  0%   { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.tr-obs--stump {
+  background: radial-gradient(circle, #8d6e63, #5d4037 70%);
+  border-radius: 50%;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.tr-obs--stump::after {
+  content: '';
+  position: absolute;
+  inset: 25%;
+  background: radial-gradient(circle, #6d4c41, #4e342e);
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.tr-obs--wheat {
+  background: linear-gradient(0deg, #8d6e42 0%, #c8a84e 40%, #dce775 100%);
+  border-radius: 2px 2px 1px 1px;
+  opacity: 0.75;
+  animation: tr-wheat-sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes tr-wheat-sway {
+  0%   { transform: skewX(-2deg); }
+  100% { transform: skewX(2deg); }
+}
+
+.tr-obs--bridge {
+  background: #8b7355;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.tr-obs--bridge::before,
+.tr-obs--bridge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #6d4c41;
+}
+
+.tr-obs--bridge::before { left: 8px; }
+.tr-obs--bridge::after  { right: 8px; }
+
+/* ── Ambient per-theme overlays ── */
+
+.tr-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* City glow */
+.tr--city .tr-ambient {
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(255, 200, 100, 0.04) 0%,
+    transparent 60%
+  );
+}
+
+/* Mountain mist */
+.tr--mountain .tr-ambient {
+  background: linear-gradient(
+    180deg,
+    rgba(200, 220, 255, 0.06) 0%,
+    transparent 40%
+  );
+}
+
+/* Valley sunset */
+.tr--valley .tr-ambient {
+  background: radial-gradient(
+    ellipse at 80% 10%,
+    rgba(255, 170, 50, 0.05) 0%,
+    transparent 50%
+  );
+}
+
+/* Plains sun */
+.tr--plains .tr-ambient {
+  background: radial-gradient(
+    ellipse at 70% 15%,
+    rgba(255, 215, 0, 0.04) 0%,
+    transparent 55%
+  );
+}
+
+/* Swamp fog */
+.tr--swamp .tr-ambient {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(60, 80, 40, 0.12) 0%,
+    transparent 65%
+  );
+  animation: tr-swamp-fog 8s ease-in-out infinite alternate;
+}
+
+@keyframes tr-swamp-fog {
+  0%   { opacity: 0.4; transform: translateX(-0.5%); }
+  100% { opacity: 0.7; transform: translateX(0.5%); }
+}
+
+/* Hills breeze */
+.tr--hills .tr-ambient {
+  background: linear-gradient(
+    135deg,
+    rgba(80, 160, 120, 0.05) 0%,
+    transparent 50%
+  );
+}

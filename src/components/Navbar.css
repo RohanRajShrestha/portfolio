@@ -1,0 +1,225 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px);
+  padding: 12px 0;
+  box-shadow: 0 2px 30px var(--shadow);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.nav-links a {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-heading);
+  background: var(--accent-alpha);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ─── Feature Toggle Buttons ─── */
+.nav-feature-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-feature-btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent-alpha);
+  background: var(--accent-alpha-light);
+  transform: translateY(-1px);
+}
+
+.nav-feature-btn.feature-active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  border-color: transparent;
+  box-shadow: 0 2px 12px var(--accent-glow);
+  animation: featurePulse 2s ease-in-out infinite;
+}
+
+.nav-feature-btn:disabled:not(.feature-active) {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-feature-btn.thanos-btn:hover:not(:disabled) {
+  color: #ff8c00;
+  border-color: rgba(255, 140, 0, 0.3);
+  background: rgba(255, 140, 0, 0.08);
+}
+
+.nav-feature-btn.thanos-btn.feature-active {
+  background: linear-gradient(135deg, #ff6600, #cc3300);
+  box-shadow: 0 2px 12px rgba(255, 100, 0, 0.4);
+}
+
+@keyframes featurePulse {
+  0%, 100% { box-shadow: 0 2px 12px var(--accent-glow); }
+  50% { box-shadow: 0 2px 20px var(--accent-glow); }
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-heading);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* Hidden on desktop */
+.nav-close-wrapper {
+  display: none;
+}
+
+/* Mobile overlay backdrop */
+.nav-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    animation: overlayFadeIn 0.3s ease;
+  }
+
+  @keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1002;
+    overflow-y: auto;
+    box-shadow: -8px 0 30px var(--shadow);
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  /* Close button row */
+  .nav-close-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-close-btn {
+    background: none;
+    border: none;
+    color: var(--text-heading);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-left: auto;
+  }
+
+  .nav-close-btn:hover {
+    background: var(--accent-alpha);
+    color: var(--accent);
+  }
+
+  .nav-links li:not(.nav-close-wrapper) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links a {
+    display: block;
+    font-size: 1rem;
+    padding: 16px 24px;
+    border-radius: 0;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--text-heading);
+    background: var(--accent-alpha-light);
+    padding-left: 32px;
+  }
+
+  .nav-links a.active {
+    border-left: 3px solid var(--accent);
+    color: var(--accent);
+  }
+}

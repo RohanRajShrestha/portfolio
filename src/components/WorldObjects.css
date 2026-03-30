@@ -1,0 +1,534 @@
+/* ═══════════════════════════════
+   World Objects
+   ═══════════════════════════════ */
+
+.wo-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Generic object wrapper ── */
+
+.wo-object {
+  pointer-events: none;
+  transition: filter 0.2s;
+}
+
+.wo-object--nearby {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 100, 0.5));
+  z-index: 11;
+}
+
+.wo-object--active {
+  filter: drop-shadow(0 0 12px rgba(100, 200, 255, 0.7));
+  z-index: 12;
+}
+
+/* ── Proximity hint ── */
+
+.wo-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  white-space: nowrap;
+  animation: wo-hint-pop 0.2s ease-out;
+  margin-bottom: 6px;
+}
+
+.wo-hint__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.wo-hint__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #000;
+  background: #ffd740;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+
+@keyframes wo-hint-pop {
+  0%   { transform: translateX(-50%) scale(0.8); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ═══════════════════════════════
+   Project Building
+   ═══════════════════════════════ */
+
+.wo-building {
+  width: 64px;
+  position: relative;
+}
+
+.wo-building__body {
+  width: 60px;
+  position: relative;
+  margin: 0 auto;
+  border-radius: 4px 4px 0 0;
+  box-shadow:
+    inset 2px 0 6px rgba(0,0,0,0.15),
+    0 4px 12px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.wo-building__floor {
+  height: 18px;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 4px;
+}
+
+.wo-building__window {
+  width: 8px;
+  height: 10px;
+  background: rgba(255, 250, 200, 0.55);
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 1px;
+}
+
+.wo-building__roof {
+  width: 68px;
+  height: 8px;
+  margin: 0 auto;
+  border-radius: 2px 2px 0 0;
+  position: relative;
+}
+
+.wo-building__sign {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  font-size: 7px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0,0,0,0.6);
+  border-radius: 2px;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════
+   Skill Collectible
+   ═══════════════════════════════ */
+
+.wo-skill {
+  width: 28px;
+  height: 28px;
+  position: relative;
+}
+
+.wo-skill__orb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  box-shadow:
+    0 0 10px var(--wo-skill-color, #61dafb),
+    inset 0 -3px 6px rgba(0,0,0,0.2);
+  animation: wo-orb-bob 2s ease-in-out infinite;
+}
+
+.wo-skill__orb::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 8px;
+  height: 5px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  transform: rotate(-15deg);
+}
+
+.wo-skill--collected .wo-skill__orb {
+  opacity: 0.35;
+  animation: none;
+  filter: grayscale(0.6);
+}
+
+@keyframes wo-orb-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ═══════════════════════════════
+   Milestone Marker
+   ═══════════════════════════════ */
+
+.wo-milestone {
+  width: 36px;
+  height: 44px;
+  position: relative;
+}
+
+.wo-milestone__post {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 32px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ccc 0%, #888 100%);
+  border-radius: 2px;
+}
+
+.wo-milestone__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 20px;
+  background: linear-gradient(135deg, #ffd740 0%, #ffab00 100%);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.wo-milestone__value {
+  font-size: 9px;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1;
+}
+
+.wo-milestone__stat {
+  font-size: 5px;
+  font-weight: 600;
+  color: #4a3a00;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════
+   Contact Hub
+   ═══════════════════════════════ */
+
+.wo-contact {
+  width: 52px;
+  height: 52px;
+  position: relative;
+}
+
+.wo-contact__base {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 40% 40%,
+    rgba(100, 200, 255, 0.6) 0%,
+    rgba(60, 140, 220, 0.5) 50%,
+    rgba(40, 100, 180, 0.3) 100%
+  );
+  box-shadow:
+    0 0 20px rgba(100, 200, 255, 0.4),
+    inset 0 -4px 8px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: wo-hub-pulse 2s ease-in-out infinite;
+}
+
+.wo-contact__icon {
+  font-size: 22px;
+}
+
+@keyframes wo-hub-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(100,200,255,0.4); }
+  50%      { transform: scale(1.06); box-shadow: 0 0 30px rgba(100,200,255,0.6); }
+}
+
+/* ── Beacon ring ── */
+
+.wo-contact__beacon {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(100, 200, 255, 0.3);
+  animation: wo-beacon 2s ease-out infinite;
+}
+
+@keyframes wo-beacon {
+  0%   { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ═══════════════════════════════
+   Interaction Panel (overlay)
+   ═══════════════════════════════ */
+
+.wo-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: wo-panel-fade-in 0.2s ease-out;
+  pointer-events: auto;
+}
+
+@keyframes wo-panel-fade-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.wo-panel {
+  max-width: 520px;
+  width: 90vw;
+  max-height: 85vh;
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  overflow-y: auto;
+  animation: wo-panel-slide-up 0.25s ease-out;
+  color: #e0e0e0;
+}
+
+@keyframes wo-panel-slide-up {
+  0%   { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.wo-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.wo-panel__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.wo-panel__kind {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  color: #aaa;
+}
+
+.wo-panel__close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #aaa;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  pointer-events: auto;
+}
+
+.wo-panel__close:hover {
+  background: rgba(255,80,80,0.2);
+  color: #ff6060;
+}
+
+.wo-panel__body {
+  padding: 20px;
+}
+
+/* ── Project panel ── */
+
+.wo-panel-project__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.wo-panel-project__desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ccc;
+  margin-bottom: 12px;
+}
+
+.wo-panel-project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.wo-panel-project__tag {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(100, 200, 255, 0.1);
+  color: #80d0ff;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 200, 255, 0.15);
+}
+
+.wo-panel-project__links {
+  display: flex;
+  gap: 10px;
+}
+
+.wo-panel-project__link {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.wo-panel-project__link--github {
+  background: rgba(255,255,255,0.08);
+  color: #ddd;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.wo-panel-project__link--github:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.wo-panel-project__link--live {
+  background: rgba(100, 200, 255, 0.15);
+  color: #80d0ff;
+  border: 1px solid rgba(100, 200, 255, 0.2);
+}
+
+.wo-panel-project__link--live:hover {
+  background: rgba(100, 200, 255, 0.25);
+}
+
+/* ── Skill panel ── */
+
+.wo-panel-skill__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 auto 16px;
+  box-shadow: 0 0 20px var(--wo-skill-panel-color, #61dafb);
+}
+
+.wo-panel-skill__name {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.wo-panel-skill__collected {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 8px;
+}
+
+/* ── Milestone panel ── */
+
+.wo-panel-milestone__value {
+  font-size: 48px;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, #ffd740, #ffab00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.wo-panel-milestone__stat {
+  font-size: 16px;
+  text-align: center;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* ── Contact panel ── */
+
+.wo-panel-contact__text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+.wo-panel-contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wo-panel-contact__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #bbb;
+}
+
+.wo-panel-contact__row-label {
+  font-weight: 600;
+  color: #80d0ff;
+  min-width: 70px;
+}
+
+.wo-panel-contact__row a {
+  color: #80d0ff;
+  text-decoration: none;
+}
+
+.wo-panel-contact__row a:hover {
+  text-decoration: underline;
+}
