@@ -36,10 +36,10 @@ function useVisitorCount() {
     async function fetchCount() {
       try {
         if (alreadyCounted) {
-          const res = await fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
+          const res = await fetch(`https://api.counterapi.dev/v1/${namespace}/${key}`)
           if (res.ok) {
             const data = await res.json()
-            setVisitorCount(data.count ?? 1)
+            setVisitorCount(data.value ?? 1)
           } else {
             fallbackRead()
           }
@@ -47,7 +47,7 @@ function useVisitorCount() {
           const res = await fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`)
           if (res.ok) {
             const data = await res.json()
-            setVisitorCount(data.count ?? 1)
+            setVisitorCount(data.value ?? 1)
             localStorage.setItem(`${namespace}_counted`, 'true')
           } else {
             fallbackIncrement()
